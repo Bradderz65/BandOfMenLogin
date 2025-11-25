@@ -7,7 +7,7 @@
 const Preloader = {
     // Critical images that must load before site reveals
     criticalImages: [
-        'Photos/Branding/logo.jpeg',
+        'Photos/Branding/logo.png',
         'Photos/Branding/inside photo.jpeg',
         'Photos/Branding/exterior.jpeg',
         'Photos/Haircuts/haircut-1.jpeg',

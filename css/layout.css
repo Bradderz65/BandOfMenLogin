@@ -12,7 +12,7 @@ header {
     height: var(--header-height);
     display: flex;
     align-items: center;
-    z-index: 3000;
+    z-index: 3003;
     transition: all 0.3s ease;
     background: #060c0a;
     border-bottom: 1px solid rgba(197, 160, 89, 0.2);
@@ -98,6 +98,13 @@ header {
 .nav-links { 
     display: flex; 
     gap: 30px; 
+}
+
+/* Desktop Actions (Auth + CTA) */
+.desktop-actions {
+    display: flex;
+    align-items: center;
+    gap: 15px;
 }
 
 .nav-links a { 
@@ -210,12 +217,12 @@ header {
 }
 
 .mobile-menu-btn {
-    width: 80%;
+    width: 100%;
     max-width: 300px;
     text-align: center;
-    font-size: 1rem;
-    padding: 18px 30px;
-    margin-top: 20px;
+    font-size: 0.9rem;
+    padding: 16px 28px;
+    margin: 0;
 }
 
 /* --- Hero Section --- */

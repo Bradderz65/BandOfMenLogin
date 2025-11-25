@@ -5,10 +5,11 @@
    ============================================ */
 
 @media (max-width: 900px) {
-    /* Hide Desktop Nav */
+    /* Hide Desktop Nav & Actions */
     .nav-links, 
-    .desktop-btn { 
-        display: none; 
+    .desktop-btn,
+    .desktop-actions { 
+        display: none !important; 
     }
     
     /* Show Hamburger */
@@ -17,6 +18,7 @@
         position: fixed; 
         right: 20px;
         top: 25px;
+        z-index: 3002;
     }
     
     /* Keep Logo Fixed */

@@ -1,0 +1,14 @@
+{
+  "name": "band-of-men",
+  "version": "1.0.0",
+  "description": "Band of Men Barber Salon Website",
+  "type": "module",
+  "scripts": {
+    "dev": "netlify dev"
+  },
+  "dependencies": {
+    "@netlify/neon": "^0.1.0",
+    "bcryptjs": "^2.4.3",
+    "resend": "^2.0.0"
+  }
+}

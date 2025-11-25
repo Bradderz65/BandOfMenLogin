@@ -6,13 +6,34 @@
     <meta name="description" content="Band of Men Barber Salon. Legendary grooming in Robin Hood, Wakefield. Precision skin fades, hot towel shaves, and waxing. Rated 5.0 stars.">
     <title>BAND OF MEN | Legendary Grooming</title>
     
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/favicon/apple-touch-icon.png">
+    <link rel="icon" type="image/x-icon" href="/favicon/favicon.ico">
+    <link rel="manifest" href="/favicon/site.webmanifest">
+    
+    <!-- Open Graph / Social Media Meta Tags -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Band of Men | Legendary Grooming">
+    <meta property="og:description" content="Band of Men Barber Salon. Legendary grooming in Robin Hood, Wakefield. Precision skin fades, hot towel shaves, and waxing. Rated 5.0 stars.">
+    <meta property="og:image" content="https://bandofmen.co.uk/Photos/Branding/logo.png">
+    <meta property="og:url" content="https://bandofmen.co.uk">
+    <meta property="og:site_name" content="Band of Men Barber Salon">
+    
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Band of Men | Legendary Grooming">
+    <meta name="twitter:description" content="Band of Men Barber Salon. Legendary grooming in Robin Hood, Wakefield. Precision skin fades, hot towel shaves, and waxing.">
+    <meta name="twitter:image" content="https://bandofmen.co.uk/Photos/Branding/logo.png">
+
     <!-- Premium Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Manrope:wght@300;400;600;700&display=swap" rel="stylesheet">
     
     <!-- Preload Critical Images -->
-    <link rel="preload" href="Photos/Branding/logo.jpeg" as="image">
+    <link rel="preload" href="Photos/Branding/logo.png" as="image">
     <link rel="preload" href="Photos/Branding/inside photo.jpeg" as="image">
     <link rel="preload" href="Photos/Branding/exterior.jpeg" as="image">
 
@@ -22,6 +43,7 @@
     <link rel="stylesheet" href="css/components.css">
     <link rel="stylesheet" href="css/layout.css">
     <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/auth.css">
 </head>
 <body class="preloading">
 
@@ -39,7 +61,7 @@
         <div class="container nav-wrap">
             <a href="#" class="logo">
                 <div class="logo-main">
-                    <img src="Photos/Branding/logo.jpeg" alt="Band of Men Logo" loading="eager" style="height: 50px; width: auto; margin-right: 15px; border-radius: 50%;">
+                    <img src="Photos/Branding/logo.png" alt="Band of Men Logo" loading="eager" style="height: 50px; width: auto; margin-right: 15px;">
                     <div style="display: flex; flex-direction: column; align-items: center; gap: 2px; width: fit-content;">
                         <div class="logo-main-text" style="text-align: center; width: 100%;">BAND OF <span>MEN</span></div>
                         <div class="logo-subheader" style="text-align: center;">Professional Barbers</div>
@@ -55,8 +77,25 @@
                 <a href="#pricing">Menu</a>
             </nav>
             
-            <!-- Desktop CTA -->
-            <a href="https://booksy.com/en-gb/122744_band-of-men-barber-salon_barber_1485625_robin-hood" target="_blank" class="btn-primary desktop-btn">Book Seat</a>
+            <!-- Desktop Auth & CTA -->
+            <div class="desktop-actions">
+                <button class="auth-btn" id="authBtn" onclick="openAuthModal('login')">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                    Login
+                </button>
+                <div class="user-menu" id="userMenu">
+                    <button class="user-menu-btn" onclick="openUserDropdown()">
+                        <span class="user-avatar" id="userAvatar">U</span>
+                        <span id="userName">Account</span>
+                    </button>
+                    <div class="user-dropdown" id="userDropdown">
+                        <a href="account.html" class="user-dropdown-item">Account Settings</a>
+                        <div class="user-dropdown-divider"></div>
+                        <button class="user-dropdown-item" onclick="handleLogout()">Sign Out</button>
+                    </div>
+                </div>
+                <a href="https://booksy.com/en-gb/122744_band-of-men-barber-salon_barber_1485625_robin-hood" target="_blank" class="btn-primary desktop-btn">Book Seat</a>
+            </div>
 
             <!-- Mobile Hamburger Icon -->
             <div class="hamburger-btn" onclick="toggleMenu()">
@@ -76,8 +115,11 @@
             <a href="#pricing" class="menu-link" onclick="closeMenu()">Service Menu</a>
             <a href="#contact" class="menu-link" onclick="closeMenu()">Location</a>
             
-            <!-- Large Mobile Button -->
-            <a href="https://booksy.com/en-gb/122744_band-of-men-barber-salon_barber_1485625_robin-hood" target="_blank" class="btn-primary mobile-menu-btn">Book Now</a>
+            <!-- Mobile Action Buttons -->
+            <div class="mobile-menu-actions">
+                <a href="https://booksy.com/en-gb/122744_band-of-men-barber-salon_barber_1485625_robin-hood" target="_blank" class="btn-primary mobile-menu-btn">Book Now</a>
+                <button class="mobile-auth-btn" id="mobileAuthBtn" onclick="closeMenu(); openAuthModal('login');">Login</button>
+            </div>
         </div>
     </div>
 
@@ -481,7 +523,85 @@
         </div>
     </footer>
 
+    <!-- AUTH MODAL -->
+    <div class="auth-modal" id="authModal">
+        <div class="auth-modal-content">
+            <button class="auth-close" onclick="closeAuthModal()">&times;</button>
+            
+            <div class="auth-header">
+                <h2>Welcome</h2>
+                <p>Sign in to your Band of Men account</p>
+            </div>
+            
+            <div class="auth-tabs">
+                <button class="auth-tab active" id="loginTab" onclick="switchAuthTab('login')">Sign In</button>
+                <button class="auth-tab" id="signupTab" onclick="switchAuthTab('signup')">Create Account</button>
+            </div>
+            
+            <div class="auth-forms">
+                <!-- Login Form -->
+                <form class="auth-form active" id="loginForm" onsubmit="handleLogin(event)">
+                    <div class="auth-error"></div>
+                    
+                    <div class="auth-form-group">
+                        <label for="loginEmail">Email Address</label>
+                        <input type="email" id="loginEmail" placeholder="your@email.com" required>
+                    </div>
+                    
+                    <div class="auth-form-group">
+                        <label for="loginPassword">Password</label>
+                        <input type="password" id="loginPassword" placeholder="Enter your password" required>
+                    </div>
+                    
+                    <!-- 2FA Code Input (hidden by default) -->
+                    <div class="auth-form-group auth-verification-group" id="login2FAContainer" style="display: none;">
+                        <label for="login2FACode">Verification Code</label>
+                        <input type="text" id="login2FACode" placeholder="Enter 6-digit code" maxlength="6" pattern="[0-9]{6}">
+                        <button type="button" class="auth-resend-btn" onclick="resendCode('login_2fa')">Resend Code</button>
+                    </div>
+                    
+                    <button type="submit" class="auth-submit">Sign In</button>
+                </form>
+                
+                <!-- Signup Form -->
+                <form class="auth-form" id="signupForm" onsubmit="handleSignup(event)">
+                    <div class="auth-error"></div>
+                    
+                    <div class="auth-form-group">
+                        <label for="signupName">Full Name</label>
+                        <input type="text" id="signupName" placeholder="John Smith" required>
+                    </div>
+                    
+                    <div class="auth-form-group">
+                        <label for="signupEmail">Email Address</label>
+                        <input type="email" id="signupEmail" placeholder="your@email.com" required>
+                    </div>
+                    
+                    <div class="auth-form-group">
+                        <label for="signupPassword">Password</label>
+                        <input type="password" id="signupPassword" placeholder="Min. 8 characters" required>
+                    </div>
+                    
+                    <div class="auth-form-group">
+                        <label for="signupConfirmPassword">Confirm Password</label>
+                        <input type="password" id="signupConfirmPassword" placeholder="Confirm your password" required>
+                    </div>
+                    
+                    <!-- Email Verification Code Input (hidden by default) -->
+                    <div class="auth-form-group auth-verification-group" id="signupVerificationContainer" style="display: none;">
+                        <label for="signupVerificationCode">Email Verification Code</label>
+                        <input type="text" id="signupVerificationCode" placeholder="Enter 6-digit code" maxlength="6" pattern="[0-9]{6}">
+                        <button type="button" class="auth-resend-btn" onclick="resendCode('signup')">Resend Code</button>
+                    </div>
+                    
+                    <button type="submit" class="auth-submit">Create Account</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
     <!-- JavaScript Files -->
+    <script src="js/auth.js"></script>
     <script src="js/preloader.js"></script>
     <script src="js/navigation.js"></script>
     <script src="js/gallery.js"></script>
